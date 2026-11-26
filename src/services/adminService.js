@@ -1,0 +1,17 @@
+import api from './api';
+const d = (r) => r.data;
+export const stats = () => api.get('/admin/stats').then(d);
+export const bookings = (params) => api.get('/admin/bookings', { params }).then(d);
+export const setBookingStatus = (id, status) => api.put(`/admin/bookings/${id}/status`, { status }).then(d);
+export const deleteBooking = (id) => api.delete(`/admin/bookings/${id}`).then(d);
+export const users = (params) => api.get('/admin/users', { params }).then(d);
+export const getUser = (id) => api.get(`/admin/users/${id}`).then(d);
+export const updateUser = (id, data) => api.put(`/admin/users/${id}`, data).then(d);
+export const deleteUser = (id) => api.delete(`/admin/users/${id}`).then(d);
+export const saveProduct = (id, form) => (id ? api.put(`/products/${id}`, form) : api.post('/products', form)).then(d);
+export const patchProduct = (id, data) => api.put(`/products/${id}`, data).then(d);
+export const deleteProduct = (id) => api.delete(`/products/${id}`).then(d);
+export const saveCategory = (id, data) => (id ? api.put(`/categories/${id}`, data) : api.post('/categories', data)).then(d);
+export const deleteCategory = (id) => api.delete(`/categories/${id}`).then(d);
+export const saveSettings = (data) => api.put('/settings', data).then(d);
+export const createBooking = (data) => api.post('/admin/bookings', data).then(d);

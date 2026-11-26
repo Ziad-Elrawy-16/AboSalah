@@ -1,0 +1,6 @@
+import api from './api';
+export const register = (d) => api.post('/auth/register', d).then(r => r.data);
+export const login = (d) => api.post('/auth/login', d).then(r => r.data);
+export const changePassword = (d) => api.put('/auth/password', d).then(r => r.data);
+export const me = () => api.get('/auth/me').then(r => r.data.user);
+export const updateMe = (d) => api.put('/auth/me', d).then(r => r.data.user);

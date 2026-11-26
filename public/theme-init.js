@@ -1,0 +1,1 @@
+try { if (localStorage.getItem('theme') === 'dark') { var r = document.documentElement; r.setAttribute('data-theme', 'mostafa-dark'); r.classList.remove('light'); r.classList.add('dark'); } } catch (e) { /* storage unavailable */ }
